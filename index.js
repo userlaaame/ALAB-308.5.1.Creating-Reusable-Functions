@@ -56,6 +56,17 @@ console.log("===========Part 3: Thinking Critically====================")
 
 // For this section, develop functions that accomplish the following:
 // Take an object and increment its age field.
+function addAge(person) {
+if (typeof person.age !== 'undefined') { //Using !== 'undefined' with typeof is safer
+  person.age = Number(person.age) + 1; //ensures the age is treated as a number, even if stored as a string.
+}
+return person;
+}
+
+let employee = { id: "42", name: "Bruce", occupation: "Knight", age: "41" };
+addAge(employee);
+console.log(employee.age); // Output: 42   
+
 // Take an object, make a copy, and increment the age field of the copy. Return the copy.
 // For each of the functions above, if the object does not yet contain an age field, 
 // create one and set it to 0. Also, add (or modify, as appropriate) an updated_at 
