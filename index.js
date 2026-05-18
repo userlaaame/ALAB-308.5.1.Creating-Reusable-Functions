@@ -65,9 +65,23 @@ return person;
 
 let employee = { id: "42", name: "Bruce", occupation: "Knight", age: "41" };
 addAge(employee);
-console.log(employee.age); // Output: 42   
+console.log(employee.age,'Age'); // Output should be: 42   
 
 // Take an object, make a copy, and increment the age field of the copy. Return the copy.
+function copyAndAdd(person) {
+  const copy = { ...person }; {//trying to make a parameter that copies an object
+    if (typeof copy.age !== 'undefined') { //Only to modify the copy, not the original person.
+      copy.age = Number(copy.age) + 1;
+    }
+    return copy;
+  }
+}
+
+const updated = copyAndAdd(employee);
+console.log(updated.age, 'Updated Age'); 
+console.log(employee.age, 'Original Age'); 
+
+
 // For each of the functions above, if the object does not yet contain an age field, 
 // create one and set it to 0. Also, add (or modify, as appropriate) an updated_at 
 // field that stores a Date object with the current time.
